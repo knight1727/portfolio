@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic tester</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Logic tester</h1><div class="pick"><label for="which">Circuit</label><select id="which"></select><label class="file" for="file">Open a .bench file</label><input id="file" type="file" accept=".bench,.txt"></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <section><div class="bar"><h2>Break a gate</h2><div class="acts"><fieldset><legend class="vh">Output stuck at</legend><label><input type="radio" name="v" value="0" checked>Stuck at 0</label><label><input type="radio" name="v" value="1">Stuck at 1</label></fieldset><button id="any" type="button">Random fault</button></div></div>
+    <p id="found" class="say" role="status">Select a gate in the drawing.</p><div id="draw" tabindex="0" role="region" aria-label="Circuit drawing"></div>
+    <p class="key"><span class="k1">Broken</span><span class="k2">Suspect</span></p></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

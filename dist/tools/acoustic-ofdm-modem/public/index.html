@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sound modem</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Sound modem</h1><p>Sends text from one computer to another with sound</p></header>
+<main>
+  <section><h2>Send</h2><label for="msg">Message</label><textarea id="msg" rows="3" maxlength="200">Transformer 4: oil 78 °C, load 92%.</textarea>
+    <button id="play" type="button">Play sound</button><p id="sent" class="hint" role="status"></p></section>
+  <section><h2>Receive</h2><p id="heard" class="heard" role="status">No message yet.</p><button id="listen" type="button" class="second">Listen with microphone</button><p id="state" class="hint" role="status"></p></section>
+  <section class="room"><div><h2>Simulated room</h2><p class="hint">Sends the message through a room model.</p>
+      <label for="noise"><span>Signal to noise</span><output id="noiseO"></output></label><input id="noise" type="range" min="-6" max="24" step="1" value="12">
+      <label for="echo"><span>Echo</span><output id="echoO"></output></label><input id="echo" type="range" min="0" max="60" step="5" value="30">
+      <p id="verdict" role="status"></p><p id="sub" class="hint"></p></div>
+    <figure><div id="points"></div><figcaption class="hint">Received symbols</figcaption></figure></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

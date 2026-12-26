@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Kamran Fareed, electrical engineer</title><meta name="description" content="Power, machines, electronics and signals. I build tools that check a design before it is built.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc400'/%3E%3Cpath d='M18 3L7 18h7l-1 11 12-16h-8z' fill='%2315171c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#projects">Skip to projects</a>
+<header class="hero"><nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<div class="stage"><svg id="waves" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path stroke="#c8281e"/><path stroke="#fff"/><path stroke="#1c4fb8"/></svg>
+<h1 aria-label="Kamran Fareed"><span class="a" aria-hidden="true">Kamran</span><span class="b" aria-hidden="true">Fareed</span></h1><div class="disc"><img src="files/kamran.jpg" alt="Kamran Fareed"></div></div>
+<div class="intro"><p><strong>Electrical engineer</strong>Power, machines, electronics and signals. I build tools that check a design before it is built.</p><p class="links"><a href="https://github.com/knight1727">GitHub</a><a href="https://www.linkedin.com/in/kamranfareed-fm17">LinkedIn</a></p></div></header>
+<main><section id="projects"><h2>Projects</h2><div class="grid"><article><a class="art" href="reports/transformer-health-monitor.pdf" tabindex="-1" aria-hidden="true"><img src="art/transformer.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Transformer health monitor</h3><p class="field">Power engineering, IoT</p><p>Estimates the hottest point of a transformer and warns when cooling gets weaker.</p><p class="value">98.5%</p><p class="note">of cooling faults found at 10% added oil rise</p>
+<p class="links"><a href="reports/transformer-health-monitor.pdf" aria-label="Report: Transformer health monitor">Report</a></p></article>
+<article><a class="art" href="tools/solar-hosting-capacity/public/index.html" tabindex="-1" aria-hidden="true"><img src="art/solar.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Solar hosting capacity</h3><p class="field">Renewable energy</p><p>Finds how much rooftop solar a feeder can take.</p><p class="value">1.35 → 1.85 MW</p><p class="note">with inverter power factor control</p>
+<p class="links"><a href="tools/solar-hosting-capacity/public/index.html" aria-label="Try Solar hosting capacity">Try it</a><a href="reports/solar-hosting-capacity.pdf" aria-label="Report: Solar hosting capacity">Report</a></p></article>
+<article><a class="art" href="tools/motor-fault-detection/public/index.html" tabindex="-1" aria-hidden="true"><img src="art/motor.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Motor fault detection</h3><p class="field">Electric machines, machine learning</p><p>Names three motor faults from one current sensor.</p><p class="value">94%</p><p class="note">of larger faults named; small faults are often missed</p>
+<p class="links"><a href="tools/motor-fault-detection/public/index.html" aria-label="Try Motor fault detection">Try it</a><a href="reports/motor-fault-detection.pdf" aria-label="Report: Motor fault detection">Report</a></p></article>
+<article><a class="art" href="tools/shaded-solar-mppt/public/index.html" tabindex="-1" aria-hidden="true"><img src="art/shade.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Solar power under shade</h3><p class="field">Power electronics</p><p>Finds the highest power peak of a partly shaded solar string.</p><p class="value">81 → 99.7%</p><p class="note">of available energy under fixed shade</p>
+<p class="links"><a href="tools/shaded-solar-mppt/public/index.html" aria-label="Try Solar power under shade">Try it</a><a href="reports/shaded-solar-mppt.pdf" aria-label="Report: Solar power under shade">Report</a></p></article>
+<article><a class="art" href="reports/sensorless-motor-drive.pdf" tabindex="-1" aria-hidden="true"><img src="art/drive.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Sensorless motor drive</h3><p class="field">Control, embedded C</p><p>Runs a motor without a position sensor, in portable C.</p><p class="value">1.3°</p><p class="note">median rotor angle error</p>
+<p class="links"><a href="reports/sensorless-motor-drive.pdf" aria-label="Report: Sensorless motor drive">Report</a></p></article>
+<article><a class="art" href="tools/acoustic-ofdm-modem/public/index.html" tabindex="-1" aria-hidden="true"><img src="art/modem.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Sound modem</h3><p class="field">Communication, DSP</p><p>Sends text between computers with a speaker and a microphone.</p><p class="value">100%</p><p class="note">of messages received at 6 dB in a simulated room</p>
+<p class="links"><a href="tools/acoustic-ofdm-modem/public/index.html" aria-label="Try Sound modem">Try it</a><a href="reports/acoustic-ofdm-modem.pdf" aria-label="Report: Sound modem">Report</a></p></article>
+<article><a class="art" href="tools/power-line-fields/public/index.html" tabindex="-1" aria-hidden="true"><img src="art/field.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Fields under power lines</h3><p class="field">Electromagnetics</p><p>Shows how the phase order changes the field at ground level.</p><p class="value">8.3 → 5.7 kV/m</p><p class="note">500 kV line, reversed phase order</p>
+<p class="links"><a href="tools/power-line-fields/public/index.html" aria-label="Try Fields under power lines">Try it</a><a href="reports/power-line-fields.pdf" aria-label="Report: Fields under power lines">Report</a></p></article>
+<article><a class="art" href="tools/logic-test-generator/public/index.html" tabindex="-1" aria-hidden="true"><img src="art/logic.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Logic tester</h3><p class="field">Digital logic design</p><p>Finds a small set of tests that shows every broken gate.</p><p class="value">25 tests</p><p class="note">beat 10,000 random ones on a 12-bit comparator</p>
+<p class="links"><a href="tools/logic-test-generator/public/index.html" aria-label="Try Logic tester">Try it</a><a href="reports/logic-test-generator.pdf" aria-label="Report: Logic tester">Report</a></p></article>
+<article><a class="art" href="tools/circuit-tolerance-lab/public/index.html" tabindex="-1" aria-hidden="true"><img src="art/circuit.webp" width="960" height="720" loading="lazy" alt=""></a>
+<h3>Circuit tolerance lab</h3><p class="field">Electronics, probability</p><p>Shows which parts of an analog circuit must be precise.</p><p class="value">36 → 99.9%</p><p class="note">of virtual filter boards pass</p>
+<p class="links"><a href="tools/circuit-tolerance-lab/public/index.html" aria-label="Try Circuit tolerance lab">Try it</a><a href="reports/circuit-tolerance-lab.pdf" aria-label="Report: Circuit tolerance lab">Report</a></p></article></div></section>
+<section id="about" class="about"><h2>About</h2><dl><div><dt>Degree</dt><dd>BS Electrical Engineering, Namal University, Mianwali</dd></div>
+<div><dt>Final year project</dt><dd>Reconfigurable microwave band-pass filter using spoof surface plasmon polaritons. Team of three. X band, simulated in HFSS and CST.</dd></div>
+<div><dt>University projects</dt><dd>12 V to 3.6 V buck converter with a two-layer PCB layout; line-following car in assembly; SQL database for Hajj records</dd></div>
+<div><dt>Power</dt><dd>Load flow, transformers, line design, solar inverters</dd></div><div><dt>Machines and control</dt><dd>Field-oriented control, motor current analysis</dd></div><div><dt>Electronics and signals</dt><dd>Circuit simulation, logic testing, OFDM, digital filters</dd></div><div><dt>Programming</dt><dd>C, C++, Python, SQL and JavaScript</dd></div><div><dt>Software</dt><dd>MATLAB, HFSS, CST, Proteus, PSpice</dd></div></dl></section>
+<section id="contact" class="contact"><h2>Contact</h2><a class="mail" href="mailto:kamran2021@namal.edu.pk">kamran2021@namal.edu.pk</a><p class="links"><a href="https://github.com/knight1727">GitHub</a><a href="https://www.linkedin.com/in/kamranfareed-fm17">LinkedIn</a></p></section></main>
+<footer>The nine projects are independent work. Their results come from simulation, not field measurements. They were developed with AI assistance (Claude).</footer>
+<script type="module" src="app.js"></script></body></html>

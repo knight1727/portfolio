@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit tolerance lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Circuit tolerance lab</h1><label for="which">Circuit</label><select id="which"></select></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub"></p></section>
+  <section class="pic"><h2>Circuit</h2><div id="draw"></div></section>
+  <section class="parts"><h2>Part tolerance</h2><div id="list"></div><div class="acts"><button id="plan" type="button">Suggest parts</button><button id="low" type="button" class="plain">Use cheapest</button></div></section>
+  <section class="hist"><h2 id="histT"></h2><div id="chart"></div></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

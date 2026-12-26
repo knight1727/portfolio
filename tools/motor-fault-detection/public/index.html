@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor fault detection</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Motor fault detection</h1><p>From one stator current</p></header>
+<main>
+  <section class="set"><h2>Simulated motor</h2>
+    <fieldset id="faults"><legend>Condition</legend></fieldset>
+    <label for="size" id="sizeLabel"><span>Fault size</span><output id="sizeOut"></output></label><input id="size" type="range" min="0" max="100" step="5" value="75">
+    <label for="load"><span>Load</span><output id="loadOut"></output></label><input id="load" type="range" min="15" max="100" step="5" value="80">
+    <label for="motor"><span>Motor</span></label><select id="motor"><option value="A">4 kW</option><option value="B">7.5 kW</option></select>
+    <button id="again" type="button">Measure another motor</button>
+    <details><summary>Use a recording</summary>
+      <p class="hint">Text file, one current value per line, 1600 samples per second, at least 10.24 s.</p>
+      <label for="rpm"><span>Speed (rpm)</span></label><input id="rpm" type="number" min="1000" max="1500" step="0.1" value="1430">
+      <input id="file" type="file" accept=".csv,.txt" aria-label="Recording file"></details>
+  </section>
+  <section class="out"><p id="verdict" role="status">Measuring…</p><div id="probs"></div></section>
+  <section class="spec"><h2>Current spectrum</h2><div id="plot"></div><p class="hint">Dashed lines mark where each fault would appear.</p></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+:root { --ink: #2d1f3a; --soft: #665a72; --line: #d9d0e0; --page: #f6f2f8; --main: #6b2a86; --good: #1c7343; --bad: #b3201f; --focus: #0b57d0;
+  font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--page); }
+* { box-sizing: border-box; } body, h1, h2, p, figure { margin: 0; }
+header { padding: 28px 24px 4px; max-width: 1080px; margin: auto; } h1 { font-size: 1.75rem; line-height: 1.2; } h2 { font-size: 1.125rem; margin-bottom: 8px; } header p, .hint { color: var(--soft); }
+main { max-width: 1080px; margin: auto; padding: 20px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+section { background: #fff; border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; } .room { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; align-items: center; }
+label { display: flex; justify-content: space-between; } .room label { margin-top: 12px; } output { font-weight: 600; font-variant-numeric: tabular-nums; }
+textarea { font: inherit; color: inherit; width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid #8d7f99; border-radius: 8px; resize: vertical; } input[type=range] { width: 100%; min-height: 36px; margin: 0; accent-color: var(--main); }
+button { align-self: flex-start; min-height: 44px; margin-top: 14px; padding: 0 22px; font: inherit; font-weight: 600; border-radius: 8px; border: 2px solid var(--main); background: var(--main); color: #fff; cursor: pointer; } button.second { background: #fff; color: var(--main); margin-top: auto; } button:disabled { opacity: .55; cursor: default; }
+section > .hint { min-height: 1.5em; margin-top: 6px; } .heard { font-size: 1.125rem; overflow-wrap: anywhere; margin-bottom: 14px; } :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+#verdict { margin-top: 14px; font-size: 1.375rem; font-weight: 600; } .good { color: var(--good); } .bad { color: var(--bad); } figcaption { text-align: center; }
+#points svg { display: block; width: 100%; max-width: 280px; margin: auto; } .axis { stroke: var(--line); } .dot { fill: var(--main); opacity: .45; } .aim { fill: none; stroke: var(--ink); stroke-width: 2; }
+@media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; } header { padding: 18px 16px 0; } h1 { font-size: 1.375rem; } section { padding: 18px 16px; } .room { grid-template-columns: minmax(0, 1fr); gap: 16px; } button { align-self: stretch; } }

@@ -1,0 +1,10 @@
+import { $, chart, slider } from './ui.js'; import { PACKET, simulate } from '../src/network.js';
+const NAMES = { reno: 'Reno', cubic: 'CUBIC', delay: 'Delay-based' }; for (const s of ['#a', '#b']) for (const k in NAMES) $(s).append(new Option(NAMES[k], k)); $('#a').value = 'cubic'; $('#b').value = 'delay';
+let t; const go = () => { clearTimeout(t); t = setTimeout(update, 80); }; const link = slider('#link', (v) => `${v} Mbit/s`, go), buf = slider('#buf', (v) => `${v} packets`, go), rb = slider('#rb', (v) => `${v} ms`, go);
+const smooth = (l, n = 4) => l.map(([x], i) => { const s = l.slice(Math.max(0, i - n + 1), i + 1); return [x, s.reduce((a, v) => a + v[1], 0) / s.length]; });
+function update() {
+  const T = 40, rate = link() * 1e6, r = simulate({ rate, buffer: buf(), queue: $('#queue').value, seconds: T, flows: [{ kind: $('#a').value, rtt: 0.04 }, { kind: $('#b').value, rtt: rb() / 1000, start: 5 }] }), [a, b] = r.rates, part = Math.round(Math.max(a, b) / (a + b) * 100), v = $('#verdict'); v.className = part > 75 ? 'bad' : ''; v.textContent = part <= 60 ? 'Both senders get a fair share' : `Sender ${a > b ? 'A' : 'B'} takes ${part}% of the link`; $('#sub').textContent = `A packet usually waits ${r.wait < 10 ? r.wait.toFixed(1) : Math.round(r.wait)} ms. The link is ${Math.round(r.use * 100)}% used.`;
+  const xs = [0, 10, 20, 30, 40]; chart($('#rate'), { x: [0, T], y: [0, link() * 1.05], xs, ys: [0, link() / 2, link()], xl: 'Time (s)', yl: 'Speed (Mbit/s)', height: 320, lines: [{ pts: smooth(r.flows[0].thr), color: '#5fe0c1', width: 2.5 }, { pts: smooth(r.flows[1].thr), color: '#ffb25e', width: 2.5 }] });
+  const full = buf() * PACKET / rate * 1000, top = Math.ceil(Math.max(20, full * 1.1) / 20) * 20; chart($('#wait'), { x: [0, T], y: [0, top], xs, ys: [0, top / 2, top], xl: 'Time (s)', yl: 'Wait (ms)', height: 220, marks: [{ y: full, text: 'Queue full' }], lines: [{ pts: r.delay, color: '#e8f4f8' }] });
+}
+for (const s of ['#a', '#b', '#queue']) $(s).addEventListener('change', go); update();

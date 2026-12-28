@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board router</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Board router</h1><div class="pick"><label for="size">Connections</label><select id="size"><option>20</option><option>40</option><option selected>60</option><option>80</option><option>100</option></select><button id="new" type="button" class="quiet">New board</button></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <section><div class="bar"><h2>Circuit board</h2><div class="acts"><button id="go" type="button">Negotiate</button><button id="once" type="button" class="quiet">One by one</button></div></div>
+    <div id="board" class="art"></div>
+    <p class="key"><span class="k1">Top copper</span><span class="k2">Bottom copper</span><span class="k3">Conflict or missing</span></p></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

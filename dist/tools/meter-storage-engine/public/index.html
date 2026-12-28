@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meter storage engine</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Meter storage engine</h1><div class="pick"><label for="show">Show meter</label><select id="show"></select></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <section><div class="bar"><h2>Disk</h2><div class="acts"><button id="day" type="button">Store one more day</button><button id="cut" type="button" class="quiet">Cut the power while writing</button></div></div>
+    <div id="disk"></div><p class="key"><span class="k1">Compressed blocks</span><span class="k2">Write log</span><span class="k3">Damaged by the power cut, removed</span></p></section>
+  <section><div class="bar"><h2>Readings</h2><p id="info" class="hint"></p></div><div id="plot" class="chart"></div></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

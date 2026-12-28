@@ -1,0 +1,1 @@
+#disk svg { display: block; width: 100%; } #disk rect { stroke: var(--panel); stroke-width: 1.5; } .k1 { --c: #5a3fc0; } .k2 { --c: #e08a2c; } .k3 { --c: #b3261e; } #disk .sel { fill: #22a06b; }

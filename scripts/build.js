@@ -47,12 +47,13 @@ await withPage(async ({ evaluate }) => {
   }
 });
 
-const cards = site.projects.map((p) => {
+const card = (p) => {
   const tool = needsServer.has(p.dir) ? '' : `tools/${p.dir}/public/index.html`, report = `reports/${p.dir}.pdf`;
   return `<article><a class="art" href="${tool || report}" tabindex="-1" aria-hidden="true"><img src="art/${p.art}.webp" width="960" height="720" loading="lazy" alt=""></a>
-<h3>${esc(p.name)}</h3><p class="field">${esc(p.field)}</p><p>${esc(p.text)}</p><p class="value">${esc(p.value)}</p><p class="note">${esc(p.note)}</p>
+<h4>${esc(p.name)}</h4><p class="field">${esc(p.field)}</p><p>${esc(p.text)}</p><p class="value">${esc(p.value)}</p><p class="note">${esc(p.note)}</p>
 <p class="links">${link(tool, 'Try it', ` aria-label="Try ${esc(p.name)}"`)}${link(report, 'Report', ` aria-label="Report: ${esc(p.name)}"`)}${link(p.slides, 'Slides')}${link(p.code, 'Code')}</p></article>`;
-}).join('\n');
+};
+const groups = [...new Set(site.projects.map((p) => p.area))].map((a) => `<h3>${esc(a)}</h3><div class="grid">${site.projects.filter((p) => p.area === a).map(card).join('\n')}</div>`).join('\n');
 const [first, last] = site.name.split(' ');
 const arm = (k, c) => `<g data-arm="${k}" transform="rotate(${k * 120} 100 100)"><path d="M100 100H170" stroke="${c}" stroke-width="6"/><path d="M186 100l-20-9v18z" fill="${c}"/></g>`;
 const disc = photo ? `<img src="${photo}" alt="${esc(site.name)}">` : `<svg viewBox="0 0 200 200" role="img" aria-label="Three rotating phasors">${arm(0, '#ff5a4d')}${arm(1, '#ffc400')}${arm(2, '#6f9bff')}<circle cx="100" cy="100" r="7" fill="#fff"/></svg>`;
@@ -68,12 +69,12 @@ writeFileSync(join(dist, 'index.html'), `<!DOCTYPE html>
 <div class="stage"><svg id="waves" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="5"><path stroke="#c8281e"/><path stroke="#fff"/><path stroke="#1c4fb8"/></svg>
 <h1 aria-label="${esc(site.name)}"><span class="a" aria-hidden="true">${esc(first)}</span><span class="b" aria-hidden="true">${esc(last)}</span></h1><div class="disc">${disc}</div></div>
 <div class="intro"><p><strong>${esc(site.role)}</strong>${esc(site.line)}</p><p class="links">${social}</p></div></header>
-<main><section id="projects"><h2>Projects</h2><div class="grid">${cards}</div></section>
+<main><section id="projects"><h2>Projects</h2>${groups}</section>
 <section id="about" class="about"><h2>About</h2><dl><div><dt>Degree</dt><dd>BS Electrical Engineering, Namal University, Mianwali</dd></div>
 ${site.fyp.title ? `<div><dt>Final year project</dt><dd>${esc(site.fyp.title)}. ${esc(site.fyp.text)}</dd></div>` : ''}
 ${site.earlier ? `<div><dt>University projects</dt><dd>${esc(site.earlier)}</dd></div>` : ''}
-<div><dt>Power</dt><dd>Load flow, transformers, line design, solar inverters</dd></div><div><dt>Machines and control</dt><dd>Field-oriented control, motor current analysis</dd></div><div><dt>Electronics and signals</dt><dd>Circuit simulation, logic testing, OFDM, digital filters</dd></div><div><dt>Programming</dt><dd>C, C++, Python, SQL and JavaScript</dd></div><div><dt>Software</dt><dd>MATLAB, HFSS, CST, Proteus, PSpice</dd></div></dl></section>
+<div><dt>Power</dt><dd>Load flow, transformers, line design, solar inverters</dd></div><div><dt>Machines and control</dt><dd>Field-oriented control, motor current analysis</dd></div><div><dt>Electronics and signals</dt><dd>Circuit simulation, logic testing, OFDM, filters, networks</dd></div><div><dt>Programming</dt><dd>C, C++, Python, SQL and JavaScript</dd></div><div><dt>Software</dt><dd>MATLAB, HFSS, CST, Proteus, PSpice</dd></div></dl></section>
 <section id="contact" class="contact"><h2>Contact</h2><a class="mail" href="mailto:${esc(site.email)}">${esc(site.email)}</a><p class="links">${social}</p></section></main>
-<footer>The nine projects are independent work. Their results come from simulation, not field measurements. They were developed with AI assistance (Claude).</footer>
+<footer>The 23 projects are independent work. Their results come from simulation, not field measurements. They were developed with AI assistance (Claude).</footer>
 <script type="module" src="app.js"></script></body></html>`);
 console.log('dist/ is ready');

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ladder filter designer</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Ladder filter designer</h1><div class="pick"><label for="kind">Type</label><select id="kind"><option value="low">Low-pass</option><option value="high">High-pass</option><option value="band" selected>Band-pass</option></select><label for="series">Parts</label><select id="series"><option value="E12">E12, 10% steps</option><option value="E24">E24, 5% steps</option></select></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><h2>Response</h2><div id="plot" class="chart"></div><p class="key"><span class="k1">Chosen parts</span><span class="k2">Nearest values</span><span class="k3">Exact values</span><span class="k4">Not allowed</span></p></section>
+    <section><h2 class="gap">Filter</h2>
+      <div class="slide"><label for="f">Frequency</label><output id="f-out" for="f"></output><input id="f" type="range" min="4" max="8" step="0.01" value="6"></div>
+      <div class="slide" id="wide"><label for="w">Bandwidth</label><output id="w-out" for="w"></output><input id="w" type="range" min="15" max="60" value="30"></div>
+      <div class="slide"><label for="n">Order</label><output id="n-out" for="n"></output><input id="n" type="range" min="3" max="7" step="2" value="5"></div>
+      <div class="slide"><label for="r">Ripple</label><output id="r-out" for="r"></output><input id="r" type="range" min="0" max="1" step="0.1" value="0.1"></div>
+      <div class="slide"><label for="q">Coil quality</label><output id="q-out" for="q"></output><input id="q" type="range" min="20" max="300" step="10" value="100"></div></section>
+  </div>
+  <section><h2>Circuit</h2><div id="circuit" class="art" tabindex="0" role="region" aria-label="Circuit drawing"></div></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

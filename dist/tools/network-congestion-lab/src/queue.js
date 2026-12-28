@@ -1,0 +1,7 @@
+// Queues of the shared link. take() returns the next packet to send; dropped packets go to onDrop.
+export class Fifo { constructor(size, onDrop) { this.size = size; this.q = []; this.h = 0; this.onDrop = onDrop; } get length() { return this.q.length - this.h; } put(p, t) { if (this.length >= this.size) { this.onDrop(p); return; } p.in = t; this.q.push(p); } pop() { if (this.h >= this.q.length) return null; const p = this.q[this.h++]; if (this.h > 1024) { this.q = this.q.slice(this.h); this.h = 0; } return p; } take() { return this.pop(); } }
+export class CoDel extends Fifo { // RFC 8289: drops when the waiting time stays above 5 ms for 100 ms
+  constructor(size, onDrop) { super(size, onDrop); this.above = 0; this.dropping = false; this.next = 0; this.count = 0; this.last = 0; }
+  look(t) { const p = this.pop(); if (!p || t - p.in < 0.005 || this.length < 1) { this.above = 0; return [p, false]; } if (!this.above) { this.above = t + 0.1; return [p, false]; } return [p, t >= this.above]; }
+  take(t) { let [p, drop] = this.look(t); if (this.dropping) { if (!drop) this.dropping = false; while (this.dropping && t >= this.next) { this.onDrop(p); this.count++; [p, drop] = this.look(t); if (!drop) this.dropping = false; else this.next += 0.1 / Math.sqrt(this.count); } } else if (drop) { this.onDrop(p); [p] = this.look(t); this.dropping = true; const d = this.count - this.last; this.count = d > 1 && t - this.next < 1.6 ? d : 1; this.last = this.count; this.next = t + 0.1 / Math.sqrt(this.count); } return p; }
+}

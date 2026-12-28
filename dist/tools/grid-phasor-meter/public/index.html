@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid phasor meter</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Grid phasor meter</h1><div class="pick"><label for="case">Grid condition</label><select id="case"><option value="50 0 0">Normal</option><option value="48 5 0.5" selected>Low frequency and harmonics</option><option value="52 0 0">High frequency</option><option value="50 0 3">Strong noise</option></select></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><h2>Error of three methods</h2><div id="tip" class="art"></div><p class="key"><span class="k1">One-cycle Fourier</span><span class="k2">Triangle filter</span><span class="k3">Adaptive fit</span></p></section>
+    <section><h2 class="gap">Voltage</h2>
+      <div class="slide"><label for="f">Frequency</label><output id="f-out" for="f"></output><input id="f" type="range" min="45" max="55" step="0.1" value="48"></div>
+      <div class="slide"><label for="h">Harmonics</label><output id="h-out" for="h"></output><input id="h" type="range" min="0" max="10" step="0.5" value="5"></div>
+      <div class="slide"><label for="n">Noise</label><output id="n-out" for="n"></output><input id="n" type="range" min="0" max="5" step="0.1" value="0.5"></div>
+      <table id="table"></table></section>
+  </div>
+  <section><h2>Measured voltage</h2><div id="wave" class="chart"></div></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

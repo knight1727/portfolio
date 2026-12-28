@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network congestion lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Network congestion lab</h1><div class="pick"><label for="queue">Queue</label><select id="queue"><option value="fifo">First in, first out</option><option value="codel">CoDel</option></select></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><h2>Share of the link</h2><div id="rate" class="chart"></div><p class="key"><span class="k1">Sender A</span><span class="k2">Sender B, starts after 5 s</span></p></section>
+    <section><h2 class="gap">Network</h2>
+      <div class="pair"><label for="a">Sender A</label><select id="a"></select><label for="b">Sender B</label><select id="b"></select></div>
+      <div class="slide"><label for="link">Link speed</label><output id="link-out" for="link"></output><input id="link" type="range" min="5" max="50" step="5" value="20"></div>
+      <div class="slide"><label for="buf">Queue size</label><output id="buf-out" for="buf"></output><input id="buf" type="range" min="20" max="400" step="20" value="260"></div>
+      <div class="slide"><label for="rb">Distance of sender B</label><output id="rb-out" for="rb"></output><input id="rb" type="range" min="10" max="150" step="10" value="40"></div></section>
+  </div>
+  <section><h2>Waiting time in the queue</h2><div id="wait" class="chart"></div></section>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

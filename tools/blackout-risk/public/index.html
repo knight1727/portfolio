@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blackout risk</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Blackout risk</h1><div class="pick"><label for="gone">Closed power plant</label><select id="gone"><option value="">None</option></select></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><h2>When the power is short</h2><div id="plot" class="chart"></div><p class="key"><span class="k1">With your changes</span><span class="k2">Original system</span></p></section>
+    <section><h2 class="gap">Power system</h2>
+      <div class="slide"><label for="peak">Highest load</label><output id="peak-out" for="peak"></output><input id="peak" type="range" min="2400" max="3300" step="25" value="2850"></div>
+      <div class="slide"><label for="sun">New solar power</label><output id="sun-out" for="sun"></output><input id="sun" type="range" min="0" max="2000" step="50" value="500"></div>
+      <div class="slide"><label for="gas">New gas turbines, 50 MW each</label><output id="gas-out" for="gas"></output><input id="gas" type="range" min="0" max="10" value="0"></div>
+      <table><tbody><tr><td>Installed, without solar</td><td id="inst"></td></tr><tr><td>Missing energy in a year</td><td id="energy"></td></tr><tr><td>Extra load the solar power can carry</td><td id="carry"></td></tr></tbody></table></section>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

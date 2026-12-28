@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoRa sensor planner</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>LoRa sensor planner</h1><div class="pick"><label for="n">Gateways</label><select id="n"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select><button id="plan" type="button">Find best places</button></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><div class="bar"><h2>Map</h2><p class="hint">Drag a gateway to move it.</p></div><div id="map"></div><p class="key"><span class="k1">Fast, long battery life</span><span class="k2">Medium</span><span class="k3">Slow, short battery life</span><span class="k4">More than half of the messages lost</span></p></section>
+    <section><h2 class="gap">Network</h2>
+      <div class="slide"><label for="size">Width of the area</label><output id="size-out" for="size"></output><input id="size" type="range" min="5" max="40" value="22"></div>
+      <div class="slide"><label for="count">Sensors</label><output id="count-out" for="count"></output><input id="count" type="range" min="50" max="600" step="50" value="250"></div>
+      <div class="slide"><label for="per">Messages per sensor</label><output id="per-out" for="per"></output><input id="per" type="range" min="1" max="12" value="1"></div>
+      <table><tbody><tr><td>Lost, signal too weak</td><td id="weak"></td></tr><tr><td>Lost, two at the same time</td><td id="clash"></td></tr><tr><td>Typical battery life</td><td id="life"></td></tr></tbody></table></section>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

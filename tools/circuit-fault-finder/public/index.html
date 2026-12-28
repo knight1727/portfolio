@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuit fault finder</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Circuit fault finder</h1><div class="pick"><label for="which">Circuit</label><select id="which"></select><button id="new" type="button">New hidden fault</button></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><div class="bar"><h2>Measure a point</h2><button id="best" type="button" class="quiet">Measure best point</button></div><div id="draw" class="art"></div></section>
+    <section><h2>Suspects</h2><div id="list"></div><button id="show" type="button" class="quiet">Show real fault</button><p id="real" class="hint" role="status"></p></section>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

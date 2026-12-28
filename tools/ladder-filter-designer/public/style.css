@@ -1,0 +1,2 @@
+.gap { margin-bottom: 14px; } .k1 { --c: #7fd1ff; } .k2 { --c: #ff9f7a; } .k3 { --c: #a3b4d1; } 
+.k4 { --c: #7a4a48; } #circuit svg { margin: auto; } #circuit path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; } #circuit circle { fill: var(--ink); } #circuit .changed { fill: var(--focus); font-weight: 600; }

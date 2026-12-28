@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control language</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./base.css"><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><h1>Control language</h1><div class="pick"><label for="which">Example</label><select id="which"></select></div></header>
+<main>
+  <section class="sum"><p id="verdict" role="status"></p><p id="sub" class="hint"></p></section>
+  <div class="two">
+    <section><h2><label for="code">Program</label></h2><div class="editor"><pre id="nums" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" wrap="off"></textarea></div></section>
+    <section><h2>Machine</h2><div id="inputs"></div><div id="outputs"></div><div id="proof" hidden><h2>How the rule breaks</h2><div class="art"><table id="path"></table></div></div></section>
+  </div>
+</main>
+<script type="module" src="./app.js"></script>
+</body></html>

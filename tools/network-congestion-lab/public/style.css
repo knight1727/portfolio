@@ -1,0 +1,1 @@
+.gap { margin-bottom: 14px; } .pair { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; margin-bottom: 16px; } .k1 { --c: #5fe0c1; } .k2 { --c: #ffb25e; }
